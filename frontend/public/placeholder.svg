@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#f0f4f0"/>
+  <rect x="150" y="150" width="300" height="300" rx="24" fill="#d4e8d4" opacity="0.7"/>
+  <path d="M300 200 C265 200 240 225 240 260 C240 295 265 320 300 320 C335 320 360 295 360 260 C360 225 335 200 300 200Z" fill="#6aad6a" opacity="0.5"/>
+  <path d="M220 380 C220 340 260 310 300 310 C340 310 380 340 380 380 L380 400 L220 400 Z" fill="#6aad6a" opacity="0.5"/>
+  <text x="300" y="450" font-family="system-ui, sans-serif" font-size="18" fill="#8aad8a" text-anchor="middle" opacity="0.8">Немає фото</text>
+</svg>

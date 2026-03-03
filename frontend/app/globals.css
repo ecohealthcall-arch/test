@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-ring: hsl(var(--ring));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius: 1rem;
+
+  --animate-fade-in: fade-in 0.8s ease-out;
+  --animate-fade-up: fade-up 0.8s ease-out;
+  --animate-pulse-slow: pulse-slow 4s ease-in-out infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse-slow {
+
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+  }
+}
+
+@layer base {
+  :root {
+    --background: 60 20% 98%;
+    --foreground: 130 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 130 30% 12%;
+
+    --muted: 120 15% 92%;
+    --muted-foreground: 120 15% 40%;
+
+    --primary: 135 60% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 85 45% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 45 90% 50%;
+    --accent-foreground: 130 30% 12%;
+
+    --border: 120 15% 85%;
+    --ring: 135 60% 25%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 130 25% 6%;
+    --foreground: 60 20% 98%;
+
+    --card: 130 25% 9%;
+    --card-foreground: 60 20% 98%;
+
+    --muted: 130 20% 15%;
+    --muted-foreground: 120 15% 65%;
+
+    --primary: 135 55% 45%;
+    --primary-foreground: 130 25% 6%;
+
+    --secondary: 85 40% 35%;
+    --secondary-foreground: 60 20% 98%;
+
+    --accent: 45 90% 55%;
+    --accent-foreground: 130 25% 6%;
+
+    --border: 130 20% 18%;
+    --ring: 135 55% 45%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background-color: hsla(var(--background), 0.7);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  .dark .glass {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(74, 222, 128, 0.4);
+  }
+}

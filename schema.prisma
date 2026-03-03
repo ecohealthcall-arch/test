@@ -1,0 +1,102 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// 1. Спершу налаштовуємо з'єднання з базою даних.
+// Для локальної розробки можна використовувати sqlite, для продакшену — postgresql.
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 2. Вказуємо Prisma, що потрібно генерувати клієнт для TypeScript.
+generator client {
+  provider = "prisma-client-js"
+}
+
+// 3. Модель "Категорія" для групування товарів.
+model Category {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique // Назва категорії, напр. "Вітаміни та мінерали"
+  slug     String    @unique // URL-френдлі назва, напр. "vitaminy-ta-mineraly"
+  products Product[] // Зв'язок "один до багатьох" з товарами
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// 4. Основна модель "Товар" (біодобавка).
+model Product {
+  id    Int     @id @default(autoincrement())
+  sku   String  @unique // Артикул
+  name  String  // Назва товару
+  slug  String  @unique // URL-френдлі назва для сторінки товару
+  price Decimal @db.Decimal(10, 2) // Ціна з точністю до 2 знаків
+
+  description      String   @db.Text // Повний опис
+  composition      String   @db.Text // Склад
+  usage            String   @db.Text // Інструкція по застосуванню
+  contraindications String  @db.Text // Протипоказання
+
+  images      String[] // Масив URL-адрес фотографій
+  stock       Int      @default(0) // Кількість на складі
+  isAvailable Boolean  @default(true) // Чи показувати товар в каталозі
+
+  categoryId Int      // Зовнішній ключ для зв'язку з Категорією
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  orderItems OrderItem[] // Зв'язок з позиціями в замовленнях
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// 5. Модель "Замовлення".
+model Order {
+  id             Int       @id @default(autoincrement())
+  customerName   String
+  customerEmail  String
+  customerPhone  String
+  deliveryAddress String
+  total          Decimal   @db.Decimal(10, 2) // Загальна сума замовлення
+  status         OrderStatus @default(PENDING) // Статус замовлення
+  
+  items OrderItem[] // Позиції в цьому замовленні
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// 6. Модель "Позиція в замовленні" для зв'язку товарів та замовлень.
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  quantity  Int     // Кількість одиниць товару
+  price     Decimal @db.Decimal(10, 2) // Ціна товару на момент покупки
+
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id])
+  
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+
+  @@unique([orderId, productId])
+}
+
+// 7. Модель для контенту статичних сторінок (CMS).
+model PageContent {
+  id      Int    @id @default(autoincrement())
+  title   String @unique // Напр. "Про нас", "Доставка та оплата"
+  slug    String @unique // напр. "about-us", "delivery"
+  content String @db.Text // HTML або Markdown вміст сторінки
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Перерахування для статусів замовлення
+enum OrderStatus {
+  PENDING    // В очікуванні
+  PROCESSING // В обробці
+  SHIPPED    // Відправлено
+  DELIVERED  // Доставлено
+  CANCELLED  // Скасовано
+}
